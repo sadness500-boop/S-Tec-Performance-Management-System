@@ -87,3 +87,6 @@ icons/ · assets/      앱 아이콘 · 디오라마
 빌드: `python3 source/build.py`
 
 Designed & Developed by Rat Rae Choi
+
+#### v1.3.0 (2026-12-25)
+- 👥 인원명부 연동 — 우수사례 · 위험요소의 근무자 칸에서 통합관리 콘솔 사원명부 인원을 골라 넣기(기여도 집계 이름 통일)
