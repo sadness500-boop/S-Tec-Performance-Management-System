@@ -50,6 +50,10 @@ function issTableHtml(list, mask) {
 function issOpenCardHtml(A) {
   return `<div class="card" style="--c:#C0392B"><h2>🛠 미조치 사항 <span class="r">${A.issOpen.length}건 · 위험도 순 <button class="btn sm" id="dIssGo" type="button">관리 화면 ›</button></span></h2><div class="body" style="max-height:420px;overflow:auto">${issTableHtml(A.issOpen.slice(0, 30))}</div></div>`;
 }
+/* v1.12 근무자 칸(#evW · #iW) — 👥 인원명부(통합관리 콘솔)에서 골라 넣기 (관리범위 안 인원) */
+document.addEventListener('focusin', ev => { const t = ev.target; if (!t || !['evW', 'iW'].includes(t.id) || !window.StecMaster || !StecMaster.rosterAttach) return;
+  const sel = document.getElementById('iS'); const nm = t.id === 'iW' && sel && sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : '';
+  StecMaster.rosterAttach('stpm', t, nm, r => { if (r.duty && !/\s/.test(t.value)) t.value = r.name + ' ' + r.duty; }); });
 function workersCardHtml(A) {
   const L = (A.workers || []).slice(0, 15);
   return `<div class="card" style="--c:#B8860B"><h2>🏅 근무자 개인별 기여도 <span class="r">우수사례 3 · 사건 대응 2 · 업무개선 2 · 위험요소 발견·조치 2 · 주요 작업 1점</span></h2><div class="body">${L.length ? `<div class="tblw"><table class="t" style="min-width:560px"><thead><tr><th>순위</th><th style="text-align:left">근무자</th><th>우수사례·칭찬</th><th>사건 대응</th><th>업무개선</th><th>위험요소·조치</th><th>주요 작업</th><th>기여 점수</th></tr></thead><tbody>${L.map((w, i) => `<tr><td class="c">${i + 1}</td><td><b>${esc(w.n)}</b></td><td class="n">${w.praise}</td><td class="n">${w.inc}</td><td class="n">${w.imp}</td><td class="n">${w.iss}</td><td class="n">${w.work}</td><td class="n"><b>${w.score}</b></td></tr>`).join('')}</tbody></table></div><p class="hint">사건·우수사례·개선 기록과 개선·조치 건의 「근무자」 칸으로 집계합니다. 개인에게 통제할 수 없는 결과는 넣지 않습니다(기획안 5.2). 고객사 제출용 보고서에서는 이름을 가립니다.</p>` : '<div class="empty">근무자 이름이 적힌 기록이 없습니다 — 사건·우수사례·개선·조치를 기록할 때 「근무자」 칸을 채우세요.</div>'}</div></div>`;
