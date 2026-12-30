@@ -1,7 +1,7 @@
 {
-  "version": "1.4.0",
-  "date": "2026-12-26",
-  "note": "여러 기기(PC·휴대폰·태블릿) 실시간 연동 — 통합 로그인 공유, 화면 복귀·1분마다 다른 기기 기록 불러오기, 저장 실패 시 자동 재시도",
-  "html": "releases/S-Tec-Performance-Management-System_v1.4.0.html",
-  "apk": "releases/S-Tec-Performance-Management-System_v1.4.0.apk"
+  "version": "1.4.1",
+  "date": "2026-12-31",
+  "note": "안정화 — 로그인 뒤 하루 한 번 이 기기에만 있던 실적 · 민원 · 고객평가 기록을 공유 서버에 자동으로 올림(고객사 포털 리포트 · 본사 집계 연동)",
+  "html": "releases/S-Tec-Performance-Management-System_v1.4.1.html",
+  "apk": "releases/S-Tec-Performance-Management-System_v1.4.1.apk"
 }
